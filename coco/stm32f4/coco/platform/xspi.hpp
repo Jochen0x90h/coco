@@ -3,7 +3,7 @@
 #include "xspiF4L4G4.hpp"
 
 
-#ifdef HAVE_QUADSPI
+#ifdef HAVE_XSPI
 namespace coco {
 namespace xspi {
 
@@ -17,4 +17,4 @@ static const Info QUADSPI_INFO{QUADSPI, {RCC_AHB3ENR_QSPIEN}, QUADSPI_IRQn, 40};
 
 } // namespace xspi
 } // namespace coco
-#endif // HAVE_QUADSPI
+#endif // HAVE_XSPI

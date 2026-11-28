@@ -1,7 +1,6 @@
 #pragma once
 
 #include "adcF3F4.hpp"
-#include <coco/bits.hpp>
 
 
 namespace coco {

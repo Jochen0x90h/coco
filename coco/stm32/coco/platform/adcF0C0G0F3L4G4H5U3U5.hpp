@@ -697,7 +697,7 @@ struct DualInfo {
     /// @return Instance (wrapper for registers)
     DualInstance instance() const {return {common, {adc[0], adc[1]}};}
 
-    /// @brief Map a DMA channel to the the ADC
+    /// @brief Map a DMA channel to the the dual ADC (both ADC channels transferred by one DMA channel)
     /// @param dmaInfo DMA info
     template <dma::Feature F2>
     void map(const dma::Info<F2> &dmaInfo) const;

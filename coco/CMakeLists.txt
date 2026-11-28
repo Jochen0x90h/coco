@@ -13,8 +13,9 @@ target_sources(${PROJECT_NAME}
         Callback.hpp
         convert.hpp
         Coroutine.hpp
-        CStringConcept.hpp
+        CStringConcept.hpp        
         debug.hpp
+        div.hpp
         enum.hpp
         Event.hpp
         Frequency.hpp

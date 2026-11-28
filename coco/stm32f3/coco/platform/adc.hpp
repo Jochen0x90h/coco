@@ -366,7 +366,7 @@ void Info::map(const dma::Info<F2> &dmaInfo) const {
 
 #ifdef HAVE_ADC_DUAL_MODE
 template <dma::Feature F2>
-void DualInfo::map(const dma::Info<F2> &dmaInfo, int channelIndex) const {
+void DualInfo::map(const dma::Info<F2> &dmaInfo) const {
     // todo
 }
 #endif // HAVE_ADC_DUAL_MODE

@@ -78,20 +78,20 @@ constexpr uint32_t USART_CR2_MODES = USART_CR2_CLKEN
 
 
 constexpr int CONFIG_CR2_SHIFT = 3;
-constexpr int CONFIG_CR3_SHIFT = 7;
+constexpr int CONFIG_CR3_SHIFT = 32;
 #ifdef HAVE_USART_FIFO
 constexpr uint32_t CONFIG_CR1_MASK = USART_CR1_FIFOEN | USART_CR1_DEAT | USART_CR1_DEDT | USART_CR1_OVER8 | USART_CR1_UE;
 #else
 constexpr uint32_t CONFIG_CR1_MASK = USART_CR1_DEAT | USART_CR1_DEDT | USART_CR1_OVER8 | USART_CR1_UE;
 #endif
 constexpr uint32_t CONFIG_CR2_MASK = USART_CR2_SWAP | USART_CR2_RXINV | USART_CR2_TXINV;
-constexpr uint32_t CONFIG_CR3_MASK = USART_CR3_RTSE | USART_CR3_CTSE | USART_CR3_ONEBIT | USART_CR3_DEM | USART_CR3_DEP;
+constexpr uint32_t CONFIG_CR3_MASK = USART_CR3_HDSEL | USART_CR3_RTSE | USART_CR3_CTSE | USART_CR3_ONEBIT | USART_CR3_DEM | USART_CR3_DEP;
 
 /// @brief Configuration (CR1, CR2 and CR3 registers).
 /// Bit allocation:
-/// 31  30  29  28  27  26  25  24  23  22  21  20  19  18  17  16  15  14  13  12  11  10   9   8   7   6   5   4   3   2   1   0
-///         CR1             CR1 CR1 CR1 CR1 CR1 CR1 CR1 CR1 CR1 CR1 CR1 CR2 CR2 CR2             CR3 CR3         CR3     CR3 CR3 CR1
-enum class Config : uint32_t {
+///  47  46  45  44  43  42  41  40  39  38  37  36  35  34  33  32  31  30  29  28  27  26  25  24  23  22  21  20  19  18  17  16  15  14  13  12  11  10   9   8   7   6   5   4   3   2   1   0
+/// CR3 CR3         CR3     CR3 CR3                 CR3                     CR1             CR1 CR1 CR1 CR1 CR1 CR1 CR1 CR1 CR1 CR1 CR1 CR2 CR2 CR2                                             CR1
+enum class Config : uint64_t {
     NONE = 0,
 
     // default configuration: 16x oversampling, no RTS/CTS, three sample bits
@@ -106,9 +106,6 @@ enum class Config : uint32_t {
     OVER_16 = 0, // default
     OVER_8 = USART_CR1_OVER8, // 15
 
-    // swap rx and tx pins
-    SWAP_RX_TX = USART_CR2_SWAP >> CONFIG_CR2_SHIFT, // 15
-
     // invert RX
     INVERT_RX = USART_CR2_RXINV >> CONFIG_CR2_SHIFT, // 16
 
@@ -116,18 +113,18 @@ enum class Config : uint32_t {
     INVERT_TX = USART_CR2_TXINV >> CONFIG_CR2_SHIFT, // 17
 
     // enable RTS/CTS
-    ENABLE_RTS = USART_CR3_RTSE >> CONFIG_CR3_SHIFT, // 8
-    ENABLE_CTS = USART_CR3_CTSE >> CONFIG_CR3_SHIFT, // 9
+    ENABLE_RTS = uint64_t(USART_CR3_RTSE) << CONFIG_CR3_SHIFT, // 8
+    ENABLE_CTS = uint64_t(USART_CR3_CTSE) << CONFIG_CR3_SHIFT, // 9
 
     // number of sample bits
     SAMPLE_3 = 0, // default
-    SAMPLE_1 = USART_CR3_ONEBIT >> CONFIG_CR3_SHIFT, // 11
+    SAMPLE_1 = uint64_t(USART_CR3_ONEBIT) << CONFIG_CR3_SHIFT, // 11
 
     // enable DE
-    ENABLE_DE = USART_CR3_DEM >> CONFIG_CR3_SHIFT, // 14
+    ENABLE_DE = uint64_t(USART_CR3_DEM) << CONFIG_CR3_SHIFT, // 14
 
     // invert DE (active low instead of active high)
-    INVERT_DE = USART_CR3_DEP >> CONFIG_CR3_SHIFT, // 15
+    INVERT_DE = uint64_t(USART_CR3_DEP) << CONFIG_CR3_SHIFT, // 15
 
     // DE assertion time in sampling cycles (bit time /8 or /16)
     DE_ASSERT_0T = 0, // default
@@ -148,6 +145,12 @@ enum class Config : uint32_t {
     DE_DEASSERT_10T = 10 << (USART_CR1_DEDT_Pos),
     DE_DEASSERT_20T = 20 << (USART_CR1_DEDT_Pos),
     DE_DEASSERT_30T = 30 << (USART_CR1_DEDT_Pos),
+
+    // swap rx and tx pins
+    SWAP_RX_TX = USART_CR2_SWAP >> CONFIG_CR2_SHIFT, // 15
+
+    // half duplex over tx pin
+    HALF_DUPLEX = uint64_t(USART_CR3_HDSEL) << CONFIG_CR3_SHIFT, // 3
 };
 COCO_ENUM(Config);
 
@@ -169,7 +172,7 @@ constexpr uint32_t CR2(Config config) {
 /// @param config
 /// @return Contents for CR3 register
 constexpr uint32_t CR3(Config config) {
-    return (uint32_t(config) << CONFIG_CR3_SHIFT) & CONFIG_CR3_MASK;
+    return (uint64_t(config) >> CONFIG_CR3_SHIFT) & CONFIG_CR3_MASK;
 }
 
 

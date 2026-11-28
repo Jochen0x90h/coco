@@ -98,7 +98,7 @@ Pass -o platform=\<platform> to conan to set the platform. When no platform is g
     - $ sudo apt install git cmake ninja-build gcc-arm-none-eabi pkg-config
 - Optional: python is python3
     - $ sudo apt install python-is-python3
-- Install IDE
+- Install IDE with exensions (see below)
     - VSCode: $ sudo snap install --classic code
 
 ### Windows Prerequisites
@@ -109,8 +109,8 @@ Pass -o platform=\<platform> to conan to set the platform. When no platform is g
     - Install [Arm GNU Toolchain](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) (mingw-w64-x86_64-arm-none-eabi)
         - Add to PATH: C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\XXX\bin\
     - Or unzip to ~\\.local and add ~\\.local\bin to PATH (replace ~ by full path)
-    - Install [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html) for the debugger
-        - Add to PATH: C:\ST\STM32CubeIDE_2.XXX\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.XXX\tools\bin\
+- Install ST GDB server
+    - Install [STM32CubeCLT](https://www.st.com/en/development-tools/stm32cubeclt.html)
 - Optional: Install [Git for Windows](https://git-scm.com/install/windows) which includes Git Bash
 - Install tools using Winget
     - make: $ winget install ezwinports.make
@@ -122,7 +122,7 @@ Pass -o platform=\<platform> to conan to set the platform. When no platform is g
     - $ choco install ninja
     - $ choco install pkgconfiglite
     - $ choco install cmake --installargs 'ADD_CMAKE_TO_PATH=System’
-- Install IDE
+- Install IDE with exensions (see below)
     - [VSCode](https://code.visualstudio.com/)
 
 ### Create Packages in Conan Cache
@@ -139,11 +139,10 @@ Pass -o platform=\<platform> to conan to set the platform. When no platform is g
 - Check installed packages: $ conan list
 
 ### Visual Studio Code
-
-Install these extensions:
+Install VSCode with these extensions:
 - C/C++ Extension Pack
 - Python
-- Cortex Debug
+- Cortex-Debug
 
 Add to settings.json
 ```json
