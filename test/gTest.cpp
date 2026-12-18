@@ -2031,6 +2031,7 @@ TEST(cocoTest, Frequency) {
         auto a = 3kHz;
         EXPECT_FLOAT_EQ(int(a), 3000);
         EXPECT_FLOAT_EQ(float(a), 3000.0f);
+        EXPECT_FLOAT_EQ(Hertz<>(a).value, 3000);
     }
 
     // comparison

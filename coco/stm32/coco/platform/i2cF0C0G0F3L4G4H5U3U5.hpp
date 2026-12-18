@@ -357,6 +357,13 @@ struct Instance {
         return *this;
     }
 
+    /// @brief Flush the transmit data register (TXDR).
+    /// @return *this
+    auto &flushTx() {
+        i2c->ISR |= I2C_ISR_TXE;
+        return *this;
+    }
+
     /// @brief Wait until reload flag (TCR) disappears to prevent interrupt tail-chaining delay
     ///
     void waitReload() {

@@ -8,12 +8,12 @@ namespace i2c {
 
 template <dma::Feature F2>
 void Info::mapRx(const dma::Info<F2> &dmaInfo) const {
-    dmaInfo.setRequest(drq + 0);
+    dmaInfo.setRxRequest(drq + 0);
 }
 
 template <dma::Feature F2>
 void Info::mapTx(const dma::Info<F2> &dmaInfo) const {
-    dmaInfo.setRequest(drq + 1);
+    dmaInfo.setTxRequest(drq + 1);
 }
 
 template <dma::Feature F2>

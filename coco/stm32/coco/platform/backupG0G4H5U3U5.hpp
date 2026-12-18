@@ -34,10 +34,10 @@ constexpr int COUNT = (sizeof(TAMP_TypeDef) - offsetof(TAMP_TypeDef, BKP0R)) / 4
 __STATIC_FORCEINLINE void unlock() {
     // enable RTC clock
 #ifdef RCC_APB1ENR1_RTCAPBEN
-    RCC->APB1ENR1 |= RCC_APB1ENR1_RTCAPBEN;
+    RCC->APB1ENR1 = RCC->APB1ENR1 | RCC_APB1ENR1_RTCAPBEN;
 #endif
 #ifdef RCC_APB3ENR_RTCAPBEN
-    RCC->APB3ENR |= RCC_APB3ENR_RTCAPBEN;
+    RCC->APB3ENR = RCC->APB3ENR | RCC_APB3ENR_RTCAPBEN;
 #endif
 
     // unlock backup domain

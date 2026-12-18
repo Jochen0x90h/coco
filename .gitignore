@@ -1,6 +1,7 @@
 __pycache__/
 build/
 CMakeUserPresets.json
+cpresets.txt
 
 # VSCode
 .vscode/
