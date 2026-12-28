@@ -530,9 +530,12 @@ elseif(${PLATFORM} MATCHES "^stm32g4") # Cortex-M4F
     )
     target_include_directories(${PROJECT_NAME}
         PRIVATE
-            ../coco/stm32/coco/platform
-            ../coco/stm32g4/coco/platform
+            #../coco/stm32/coco/platform
+            #../coco/stm32g4/coco/platform
+            ${CMAKE_CURRENT_SOURCE_DIR}/stm32/coco/platform
+            ${CMAKE_CURRENT_SOURCE_DIR}/stm32g4/coco/platform
     )
+    install(FILES stm32g4/link.ld DESTINATION lib)
 elseif(${PLATFORM} MATCHES "^stm32h5") # Cortex-M33F
     file(GENERATE OUTPUT coco/platform/stm32h5.h CONTENT "#include <coco/platform/system/${PLATFORM}.h>")
     target_sources(${PROJECT_NAME}

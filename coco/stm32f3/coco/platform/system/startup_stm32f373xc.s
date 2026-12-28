@@ -7,7 +7,7 @@
   *                - Set the initial SP
   *                - Set the initial PC == Reset_Handler,
   *                - Set the vector table entries with the exceptions ISR address,
-  *                - Configure the clock system
+  *                - Configure the clock system  
   *                - Branches to main in the C library (which eventually
   *                  calls main()).
   *            After Reset the Cortex-M4 processor is in Thread mode,
@@ -60,7 +60,7 @@ defined in linker script */
 	.type	Reset_Handler, %function
 Reset_Handler:
   ldr   sp, =_estack    /* Atollic update: set stack pointer */
-
+  
 /* Call the clock system initialization function.*/
     bl  SystemInit
 
@@ -80,7 +80,7 @@ LoopCopyDataInit:
   adds r4, r0, r3
   cmp r4, r1
   bcc CopyDataInit
-
+  
 /* Copy ccmram segment from flash to CCMRAM */
   ldr r0, =_sccmram
   ldr r1, =_eccmram
@@ -119,7 +119,7 @@ LoopFillZerobss:
 
 LoopForever:
     b LoopForever
-
+    
 .size	Reset_Handler, .-Reset_Handler
 
 /**
@@ -422,7 +422,7 @@ g_pfnVectors:
 
 	.weak	TIM5_IRQHandler
 	.thumb_set TIM5_IRQHandler,Default_Handler
-
+	
 	.weak	SPI3_IRQHandler
 	.thumb_set SPI3_IRQHandler,Default_Handler
 
@@ -448,29 +448,29 @@ g_pfnVectors:
 	.thumb_set DMA2_Channel5_IRQHandler,Default_Handler
 
 	.weak	SDADC1_IRQHandler
-	.thumb_set SDADC1_IRQHandler,Default_Handler
+	.thumb_set SDADC1_IRQHandler,Default_Handler	
 
 	.weak	SDADC2_IRQHandler
-	.thumb_set SDADC2_IRQHandler,Default_Handler
+	.thumb_set SDADC2_IRQHandler,Default_Handler	
 
 	.weak	SDADC3_IRQHandler
-	.thumb_set SDADC3_IRQHandler,Default_Handler
+	.thumb_set SDADC3_IRQHandler,Default_Handler	
 
 	.weak	COMP_IRQHandler
-	.thumb_set COMP_IRQHandler,Default_Handler
-
+	.thumb_set COMP_IRQHandler,Default_Handler	
+		
 	.weak	USB_HP_IRQHandler
 	.thumb_set USB_HP_IRQHandler,Default_Handler
-
+	
 	.weak	USB_LP_IRQHandler
 	.thumb_set USB_LP_IRQHandler,Default_Handler
-
+	
 	.weak	USBWakeUp_IRQHandler
 	.thumb_set USBWakeUp_IRQHandler,Default_Handler
 
 	.weak	TIM19_IRQHandler
 	.thumb_set TIM19_IRQHandler,Default_Handler
-
+  	
 	.weak	FPU_IRQHandler
 	.thumb_set FPU_IRQHandler,Default_Handler
 /************************ (C) COPYRIGHT STMicroelectronics *****END OF FILE****/

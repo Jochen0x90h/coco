@@ -55,3 +55,6 @@ class Project(ConanFile):
 
     def package_info(self):
         self.cpp_info.libs = [self.name]
+        platform = str(self.options.platform)
+        if platform.startswith("stm32g4"):
+            self.cpp_info.exelinkflags = ["-Tlink.ld"]

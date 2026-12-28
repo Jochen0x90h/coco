@@ -164,3 +164,16 @@ Use in Visual Studio Code:
 - Native: Debug (icon: bug) or run (icon: play) the application
 - Embedded: Flash hex file onto target (e.g. workspace/coco-loop/build/stm32c031xx/test/LoopTest-nucleo-c031c6.hex)
 - If a dependency or the conanfile.py has changed (e.g. new version), run cinstall.py again
+
+## Register Definitions
+
+Oritinal sources for the included register definitions:
+
+* https://github.com/STMicroelectronics/cmsis-device-f0
+* https://github.com/STMicroelectronics/cmsis-device-c0
+* https://github.com/STMicroelectronics/cmsis-device-g0
+* https://github.com/STMicroelectronics/cmsis-device-f3
+* https://github.com/STMicroelectronics/cmsis-device-f4
+* https://github.com/STMicroelectronics/cmsis-device-g4
+* https://github.com/STMicroelectronics/cmsis-device-h5
+* https://github.com/STMicroelectronics/cmsis-device-u3

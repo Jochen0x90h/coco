@@ -41,10 +41,3 @@ constexpr uint32_t RCC_CFGR_PPRE_DIV2 = RCC_CFGR_PPRE_2;
 constexpr uint32_t RCC_CFGR_PPRE_DIV4 = RCC_CFGR_PPRE_2 | RCC_CFGR_PPRE_0;
 constexpr uint32_t RCC_CFGR_PPRE_DIV8 = RCC_CFGR_PPRE_2 | RCC_CFGR_PPRE_1;
 constexpr uint32_t RCC_CFGR_PPRE_DIV16 = RCC_CFGR_PPRE_2 | RCC_CFGR_PPRE_1 | RCC_CFGR_PPRE_0;
-
-// system clock switch
-constexpr uint32_t RCC_CFGR_SW_HSISYS = 0;
-constexpr uint32_t RCC_CFGR_SW_HSE = RCC_CFGR_SW_0;
-constexpr uint32_t RCC_CFGR_SW_PLLRCLK = RCC_CFGR_SW_1;
-constexpr uint32_t RCC_CFGR_SW_LSI = RCC_CFGR_SW_1 | RCC_CFGR_SW_0;
-constexpr uint32_t RCC_CFGR_SW_LSE = RCC_CFGR_SW_2;

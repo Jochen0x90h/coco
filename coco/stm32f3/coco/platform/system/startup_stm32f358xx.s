@@ -7,7 +7,7 @@
   *                - Set the initial SP
   *                - Set the initial PC == Reset_Handler,
   *                - Set the vector table entries with the exceptions ISR address,
-  *                - Configure the clock system
+  *                - Configure the clock system  
   *                - Branches to main in the C library (which eventually
   *                  calls main()).
   *            After Reset the Cortex-M4 processor is in Thread mode,
@@ -63,7 +63,7 @@ Reset_Handler:
 
 /* Call the clock system initialization function.*/
     bl  SystemInit
-
+	
 /* Copy the data segment initializers from flash to SRAM */
   ldr r0, =_sdata
   ldr r1, =_edata
@@ -80,7 +80,7 @@ LoopCopyDataInit:
   adds r4, r0, r3
   cmp r4, r1
   bcc CopyDataInit
-
+  
 /* Copy ccmram segment from flash to CCMRAM */
   ldr r0, =_sccmram
   ldr r1, =_eccmram
@@ -119,7 +119,7 @@ LoopFillZerobss:
 
 LoopForever:
     b LoopForever
-
+    
 .size	Reset_Handler, .-Reset_Handler
 
 /**
@@ -451,17 +451,17 @@ g_pfnVectors:
 	.thumb_set DMA2_Channel5_IRQHandler,Default_Handler
 
 	.weak	ADC4_IRQHandler
-	.thumb_set ADC4_IRQHandler,Default_Handler
-
+	.thumb_set ADC4_IRQHandler,Default_Handler	
+	
 	.weak	COMP1_2_3_IRQHandler
 	.thumb_set COMP1_2_3_IRQHandler,Default_Handler
-
+	
 	.weak	COMP4_5_6_IRQHandler
 	.thumb_set COMP4_5_6_IRQHandler,Default_Handler
-
+	
 	.weak	COMP7_IRQHandler
-	.thumb_set COMP7_IRQHandler,Default_Handler
-
+	.thumb_set COMP7_IRQHandler,Default_Handler	
+	
 	.weak	FPU_IRQHandler
 	.thumb_set FPU_IRQHandler,Default_Handler
 /************************ (C) COPYRIGHT STMicroelectronics *****END OF FILE****/
