@@ -59,8 +59,14 @@ __STATIC_FORCEINLINE void lock() {
 /// @param index Index of register
 /// @param value Value to set
 __STATIC_FORCEINLINE void set(int index, Value value) {
+    __IO uint32_t *BKPxR = &(&RTC->BKP0R)[index];
+
     // set value
-    (&RTC->BKP0R)[index] = value;
+    *BKPxR = value;
+
+    // read back and ensure the read is complete, otherwise a following reset instruction cancels the operation
+    (void)*BKPxR;
+    __DSB();
 }
 
 /// @brief Get a backup register.
